@@ -8,14 +8,17 @@ public class Torre {
     public static Torre getInstance() { return instancia; }
 
     public String receberChamadoEmergencial(String mensagem) {
-        return "Mayday, mayday! \n" + mensagem;
+        return "Mayday, mayday! \n" +
+                ">>" + PistaPrincipal.getInstance().receberEmergencia(mensagem);
     }
 
-    public String receberPedidoPouso(String mensagem) {
-        return "Mayday, mayday! \n" + mensagem;
+    public String receberPedidoPouso(String prefixo) {
+        return "Torre de controle recebeu o pedido. \n" +
+                ">>" + PistaPrincipal.getInstance().receberPouso(prefixo);
     }
 
-    public String receberPedidoDecolagem(String mensagem) {
-        return "Mayday, mayday! \n" + mensagem;
+    public String receberPedidoDecolagem(String prefixo) {
+        return "Torre de controle recebeu o pedido. \n" +
+                ">>" + PistaPrincipal.getInstance().receberDecolagem(prefixo);
     }
 }
